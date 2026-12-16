@@ -1,0 +1,162 @@
+PANDUAN WEBSITE PORTOFOLIO
+Muhammad Rama Adyaksa
+==========================================================
+
+Isi folder "portfolio-website":
+  index.html     Halaman website
+  config.js      Tempat menempel link Google Sheets
+  projects.js    Cadangan daftar proyek, dipakai kalau link Google Sheets kosong
+  assets/        Foto, peta Indonesia, dan peta zoom lokasi proyek
+  PANDUAN.txt    File ini
+
+Cara kerjanya: website membaca daftar proyek dari Google Sheets.
+Jadi untuk menambah proyek, cukup tambah satu baris di spreadsheet.
+Tidak perlu membuka kode dan tidak perlu upload ulang website.
+
+
+----------------------------------------------------------
+LANGKAH 1. Pindahkan spreadsheet ke Google Sheets
+----------------------------------------------------------
+1. Buka drive.google.com dengan akun Gmail pribadi.
+2. Klik "New" > "File upload", lalu pilih file Portfolio-Projects.xlsx.
+3. Klik kanan file itu > "Open with" > "Google Sheets".
+4. Di Google Sheets, klik File > "Save as Google Sheets".
+   Mulai sekarang, edit file Google Sheets ini (bukan file .xlsx-nya).
+   Sheet "Projects" berisi 23 proyek. Sheet "Panduan kolom" menjelaskan isi tiap kolom.
+
+
+----------------------------------------------------------
+LANGKAH 2. Terbitkan spreadsheet sebagai CSV
+----------------------------------------------------------
+1. Di Google Sheets, klik File > Share > "Publish to web".
+2. Pada pilihan pertama pilih sheet "Projects" (bukan "Entire document").
+3. Pada pilihan kedua pilih "Comma-separated values (.csv)".
+4. Klik "Publish", lalu "OK".
+5. Salin link yang muncul. Bentuknya kira-kira:
+   https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?gid=0&single=true&output=csv
+
+Catatan:
+- Isi sheet yang diterbitkan bisa dibaca siapa saja yang punya link-nya.
+  Jangan menulis data rahasia (nilai kontrak, nomor dokumen) di sheet ini.
+- Kalau menu "Publish to web" tidak bisa dipakai, biasanya karena akun kantor
+  (Google Workspace) dibatasi admin. Pakai akun Gmail pribadi.
+
+
+----------------------------------------------------------
+LANGKAH 3. Tempel link di config.js
+----------------------------------------------------------
+1. Buka config.js dengan Notepad (klik kanan > Open with > Notepad).
+2. Tempel link dari langkah 2 di antara tanda kutip:
+   window.SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?gid=0&single=true&output=csv";
+3. Simpan (Ctrl + S).
+
+
+----------------------------------------------------------
+LANGKAH 4. Online-kan website (gratis)
+----------------------------------------------------------
+Pilihan A. Netlify (paling mudah, tinggal seret folder)
+1. Buka app.netlify.com dan buat akun gratis (bisa daftar pakai akun GitHub atau email).
+2. Pilih "Add new site" > "Deploy manually".
+3. Seret seluruh folder "portfolio-website" ke kotak upload.
+4. Tunggu sebentar. Netlify memberi alamat seperti https://nama-acak.netlify.app
+5. Untuk mengganti nama: Site configuration > Change site name,
+   misalnya rama-adyaksa, sehingga alamatnya menjadi https://rama-adyaksa.netlify.app
+
+Pilihan B. GitHub Pages
+1. Buat akun di github.com, lalu buat repository baru bernama "portfolio".
+2. Klik "uploading an existing file", lalu seret semua isi folder "portfolio-website"
+   (index.html, config.js, projects.js, folder assets). Klik "Commit changes".
+3. Buka Settings > Pages. Pada "Branch" pilih "main", lalu Save.
+4. Beberapa menit kemudian website tampil di https://<username>.github.io/portfolio/
+
+Pilihan C. Domain sendiri
+Upload isi folder ke hosting domain (lewat cPanel File Manager atau FTP),
+misalnya ke folder /portfolio sehingga alamatnya https://domainmu.com/portfolio
+
+
+----------------------------------------------------------
+MENAMBAH PROYEK BARU (setelah langkah 1–4 selesai)
+----------------------------------------------------------
+1. Buka spreadsheet di Google Sheets.
+2. Isi satu baris baru di bawah proyek terakhir. Minimal isi:
+   Project title, Year, dan Start month.
+3. Supaya muncul di peta, isi Latitude dan Longitude (derajat desimal).
+   Cara mengambil koordinat: di Google Maps, klik kanan lokasi, lalu klik angka koordinat
+   untuk menyalinnya. Angka pertama adalah Latitude, angka kedua Longitude.
+4. Untuk Survey types, Equipment, Software, dan My responsibilities,
+   pisahkan item dengan koma.
+5. Isi huruf x pada kolom skill yang sesuai (boleh lebih dari satu).
+6. Isi "yes" pada kolom "Show on website".
+7. Selesai. Google memperbarui CSV terbitan dalam beberapa menit
+   (kadang sampai sekitar 5 menit). Setelah itu, muat ulang website.
+   Tidak perlu upload ulang ke Netlify atau GitHub.
+
+Mengubah proyek: edit sel di spreadsheet.
+Menyembunyikan proyek tanpa menghapus: ganti "yes" menjadi "no" di kolom "Show on website".
+Menghapus proyek: hapus barisnya.
+Urutan di website otomatis: tahun dan bulan terbaru tampil paling atas.
+
+Jangan mengganti nama judul kolom di baris pertama,
+karena website mencari kolom berdasarkan namanya.
+
+
+----------------------------------------------------------
+MENAMBAH FOTO DOKUMENTASI KEGIATAN
+----------------------------------------------------------
+Foto tampil di tiga tempat: galeri di jendela detail proyek, bagian
+"In the field" di halaman utama, dan label "3 photos" di kartu proyek.
+Klik foto untuk memperbesar. Tombol Prev/Next dan panah keyboard
+bisa dipakai untuk berpindah foto.
+
+Cara 1. Lewat Google Drive (tanpa upload ulang website, disarankan)
+1. Di Google Drive, buat satu folder khusus, misalnya "Foto Portofolio".
+2. Klik kanan folder > Share > pada "General access" pilih
+   "Anyone with the link", peran "Viewer". Klik Done.
+   Semua foto yang dimasukkan ke folder ini ikut bisa dilihat.
+3. Upload foto ke folder itu. Sebaiknya foto sudah diperkecil
+   (lebar sekitar 1600 piksel) supaya website cepat terbuka.
+4. Klik kanan sebuah foto > Share > "Copy link".
+5. Di Google Sheets, tempel link itu di kolom "Photos" pada baris proyeknya.
+   Untuk beberapa foto, pisahkan link dengan koma,
+   atau tekan Alt+Enter di dalam sel untuk baris baru.
+6. (Opsional) Isi kolom "Photo captions" dengan keterangan foto,
+   urutannya sama dengan link, dipisahkan tanda |
+   Contoh: Mobilisasi MBES di kapal | Pemasangan transducer | Kalibrasi patch test
+7. Tunggu sekitar 5 menit, lalu muat ulang website.
+
+Cara 2. Simpan foto di folder website (perlu upload ulang)
+1. Simpan foto di folder assets/photos, misalnya cirata-01.jpg.
+   Pakai nama file tanpa spasi dan tanpa tanda baca selain - dan _
+2. Tulis nama filenya saja di kolom "Photos", misalnya: cirata-01.jpg, cirata-02.jpg
+3. Upload ulang folder website ke Netlify atau GitHub.
+
+Catatan foto:
+- Pastikan foto boleh dipublikasikan. Hindari foto yang menampilkan
+  dokumen klien, layar data rahasia, atau wajah orang tanpa izin.
+- Link Google Photos (photos.app.goo.gl) tidak bisa dipakai. Gunakan Google Drive.
+- Kalau foto dari Drive tidak muncul, cek lagi bahwa akses file atau
+  foldernya sudah "Anyone with the link".
+
+
+----------------------------------------------------------
+MENGUBAH HAL LAIN (perlu upload ulang)
+----------------------------------------------------------
+- Foto profil: ganti file assets/photo.png dengan foto baru (nama file harus sama).
+- Teks profil, kontak, sertifikasi: buka index.html dengan Notepad,
+  cari teksnya (Ctrl + F), ubah, lalu simpan.
+- Daftar peralatan dan software: edit bagian window.TOOLS di projects.js.
+Setelah mengubah file, upload ulang:
+  Netlify: Deploys > seret ulang folder ke kotak "Drag and drop".
+  GitHub: upload file yang diubah, lalu "Commit changes".
+
+
+----------------------------------------------------------
+KALAU PROYEK DARI SPREADSHEET TIDAK MUNCUL
+----------------------------------------------------------
+- Pastikan link di config.js diakhiri "output=csv" dan tanda kutipnya utuh.
+- Pastikan yang diterbitkan adalah sheet "Projects".
+- Tunggu sekitar 5 menit setelah mengedit, lalu muat ulang halaman.
+- Kalau link gagal dibuka, website otomatis menampilkan daftar cadangan
+  dari projects.js. Jadi website tidak pernah kosong.
+- Membuka index.html langsung dari komputer (klik dua kali) tetap bisa
+  untuk melihat tampilan, tapi data Google Sheets paling andal setelah website online.
