@@ -1,0 +1,2 @@
+Simpan foto dokumentasi di folder ini (JPG, PNG atau WEBP, sebaiknya di bawah 500 KB),
+lalu tulis nama filenya di kolom Photos pada Google Sheets, misalnya: cirata-01.jpg

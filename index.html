@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Rama Adyaksa portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#252881;--lime:#D9E483;--grey:#C9CACA;--bg:light-dark(#ffffff,#0f1136);--soft:light-dark(#f3f4fa,#181b4d);--ink:light-dark(#191b3a,#eef0ff);--mute:light-dark(#5b5e80,#aeb2dc);--line:light-dark(#e3e4ef,#2b2f6e);--head:light-dark(#252881,#ffffff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.08;margin:0;color:var(--head)}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute);max-width:68ch;margin:14px 0 0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:0 max(5vw,16px);height:60px}
+nav b{font-family:Montserrat,sans-serif;font-size:15px;white-space:nowrap}
+nav b i{display:inline-block;width:12px;height:12px;background:var(--lime);border:2px solid #fff;margin-right:8px;vertical-align:-1px}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:999px;color:#dfe1ff}
+nav .links a:hover{background:rgba(255,255,255,.12);color:#fff}
+nav .links a.cta{background:var(--lime);color:var(--navy)}
+@media(max-width:760px){nav b span{display:none}}
+</style>
+<nav><b><i></i>Rama Adyaksa<span> · Hydro-Oceanographer</span></b>
+<div class="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#map">Map</a><a href="#tools">Tools</a><a href="#contact" class="cta">Contact</a></div></nav>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:clamp(32px,5vw,72px) max(5vw,16px) clamp(40px,5vw,72px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{color:#fff;font-size:clamp(36px,5.2vw,58px);font-weight:800;letter-spacing:-.01em}
+.hero .kick{color:var(--lime);font-weight:700;font-size:15px;margin-bottom:14px}
+.hero p{color:#dfe1ff;font-size:18px;max-width:48ch;margin:18px 0 0}
+.who{display:flex;gap:16px;align-items:center;margin-top:26px}
+.who img{width:64px;height:84px;object-fit:cover;border-radius:10px;border:3px solid var(--lime);background:#fff}
+.who div{font-size:14px;color:#c9ccf2}.who strong{display:block;color:#fff;font-size:18px;font-family:Montserrat,sans-serif}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--lime)}
+.btn.p{background:var(--lime);color:var(--navy)}.btn.g{color:var(--lime)}
+.heromap{position:relative;border-radius:18px;background:radial-gradient(120% 90% at 30% 20%,#33379b,#1c1f66);padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.heromap .m{position:relative}
+.heromap .cap{display:flex;justify-content:space-between;font-size:13px;color:#c9ccf2;padding:6px 8px 2px}
+.hpin{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--lime);border:3px solid var(--navy);box-shadow:0 0 0 2px var(--lime);padding:0}
+.hpin.b{background:#fff}
+.hpin:hover{transform:scale(1.4)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px;max-width:1240px;margin-inline:auto}
+.stats div{border-top:2px solid rgba(217,228,131,.5);padding-top:10px}
+.stats strong{display:block;font-family:Montserrat,sans-serif;font-size:clamp(30px,4vw,44px);color:var(--lime);line-height:1}
+.stats span{font-size:14px;color:#c9ccf2}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero" id="top">
+<div class="wrap">
+<div>
+<div class="kick">Hydrographic surveyor · Marine geophysicist · Oceanographer</div>
+<h1>Mapping Indonesia's waters, from seabed to model.</h1>
+<p>I acquire and process bathymetry, sub-bottom, side scan sonar and magnetic data, and I build ocean models in MIKE Zero. Since 2022 at PT Prihaditama Geoscience &amp; Oceanography Consulting, Bandung.</p>
+<div class="who"><img src="assets/photo.png" alt="Muhammad Rama Adyaksa"><div><strong>Muhammad Rama Adyaksa</strong>B.Sc. Oceanography, ITB · Hydrographic Surveyor / Geophysicist / Data Processor</div></div>
+<div class="btns"><a class="btn p" href="#projects">See projects</a><a class="btn g" href="#contact">Get in touch</a></div>
+</div>
+<div class="heromap"><div class="m"><img src="assets/map_dark.png" alt="Map of Indonesia with project locations"><div id="hpins"></div></div>
+<div class="cap"><span><span style="color:var(--lime)">●</span> Survey projects &nbsp; ○ Ocean and environment</span><span>Click a pin</span></div></div>
+</div>
+<div class="stats" id="stats"></div>
+</header>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,64px)}
+.about p{font-size:17px;max-width:68ch}
+.facts{background:var(--soft);border-radius:16px;padding:22px 24px;align-self:start}
+.facts dl{margin:0;display:grid;gap:12px}
+.facts dt{font-size:13px;color:var(--mute);font-weight:600}
+.facts dd{margin:0;font-weight:600}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+<div><h2>About me</h2>
+<p class="lead">I take a marine survey from field acquisition to final deliverables, and I check every dataset against positioning accuracy, data integrity and the project specification.</p>
+<p>Over more than four years I have run multibeam and singlebeam bathymetry, parametric and boomer sub-bottom profiling, side scan sonar and marine magnetometer surveys, in rivers, reservoirs, ports and open sea from Sumatra to Nusa Tenggara.</p>
+<p>My oceanography degree from ITB carries into numerical modelling. I have built MIKE Zero models for metocean studies in Cilacap and Benoa and for sediment transport, and I have measured water quality in the Savu Sea.</p></div>
+<div class="facts"><dl>
+<div><dt>Current role</dt><dd>Hydrographic Surveyor / Geophysicist / Data Processor, PT Prihaditama Geoscience &amp; Oceanography Consulting (Feb 2022 – present)</dd></div>
+<div><dt>Education</dt><dd>Bachelor of Oceanography, Institut Teknologi Bandung, graduated Feb 2022</dd></div>
+<div><dt>Base</dt><dd>Bandung, Indonesia</dd></div>
+<div><dt>Languages</dt><dd>Indonesian (native), English (professional working proficiency)</dd></div>
+</dl></div>
+</div></section>
+
+<style>
+.skills{background:var(--soft)}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.sk button{text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;min-height:250px}
+.sk button:hover,.sk button[aria-pressed=true]{border-color:var(--navy);box-shadow:0 10px 30px rgba(37,40,129,.15)}
+.sk h3{font-size:19px}
+.sk p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.sk .n{font-family:Montserrat,sans-serif;font-weight:800;font-size:36px;color:var(--navy);line-height:1}
+:root[data-theme=dark] .sk .n{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sk .n{color:var(--lime)}}
+.sk .go{font-size:14px;font-weight:700;color:var(--navy);background:var(--lime);align-self:flex-start;padding:6px 12px;border-radius:999px}
+@media(max-width:1000px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sk{grid-template-columns:1fr}.sk button{min-height:0}}
+</style>
+<section class="band skills" id="skills"><div class="wrap">
+<h2>What I do</h2>
+<p class="lead">Four areas of work. Choose one to see its projects below.</p>
+<div class="sk" id="sk"></div>
+</div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:24px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+#q{min-height:44px;font-size:16px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-left:auto;width:min(280px,100%)}
+.count{font-size:14px;color:var(--mute);margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;margin-top:14px}
+.card{text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.card:hover{border-color:var(--navy);box-shadow:0 10px 30px rgba(37,40,129,.12)}
+.card .d{font-size:13px;color:var(--mute);font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.card h3{font-size:17px;line-height:1.25}
+.card .c{font-size:14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:6px;background:var(--soft);color:var(--ink)}
+.tag.k{background:var(--lime);color:var(--navy)}
+</style>
+<section class="band" id="projects"><div class="wrap">
+<h2>Project experience</h2>
+<p class="lead">Every project I have worked on, newest first. Open a card for the scope, my role, the systems I used and where it was.</p>
+<div class="bar" id="bar"><input id="q" type="search" placeholder="Search client, place or system" aria-label="Search projects"></div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.mapsec{background:var(--navy);color:#fff}
+.mapsec h2{color:#fff}.mapsec .lead{color:#c9ccf2}
+.lmap{position:relative;margin-top:28px;background:#eef0f8;border-radius:18px;padding:10px}
+.lmap .m{position:relative}
+.pin{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--navy);border:3px solid var(--lime);padding:0}
+.pin.b{background:var(--lime);border-color:var(--navy)}
+.pin.off{opacity:.18}
+.pin:hover{transform:scale(1.35)}
+.plab{position:absolute;transform:translate(12px,-50%);font-size:13px;font-weight:700;color:var(--navy);background:rgba(255,255,255,.9);padding:1px 6px;border-radius:4px;white-space:nowrap;pointer-events:none}
+.plab.l{transform:translate(calc(-100% - 12px),-50%)}.plab.u{transform:translate(-50%,calc(-100% - 12px))}
+.plab.off{display:none}
+@media(max-width:700px){.plab{display:none}}
+.mapnote{font-size:14px;color:#c9ccf2;margin-top:12px}
+</style>
+<section class="band mapsec" id="map"><div class="wrap">
+<h2>Where I have worked</h2>
+<p class="lead">Project sites from Riau to the Savu Sea. The map follows the skill filter above. Click a pin for its projects.</p>
+<div class="lmap"><div class="m"><img src="assets/map_light.png" alt="Map of Indonesia"><div id="pins"></div></div></div>
+<div class="mapnote">Positions are approximate. Remote desk studies are not pinned.</div>
+</div></section>
+
+<style>
+.yrs{display:grid;gap:10px;margin-top:28px;max-width:900px}
+.yr{display:grid;grid-template-columns:56px minmax(0,1fr) 40px;gap:12px;align-items:center;font-weight:700}
+.yr .t{height:26px;background:var(--soft);border-radius:6px;overflow:hidden;display:flex}
+.yr .t i{display:block;height:100%}
+.yr .t i.a{background:var(--navy)}.yr .t i.o{background:var(--lime)}
+:root[data-theme=dark] .yr .t i.a{background:#6c70e0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .yr .t i.a{background:#6c70e0}}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--mute);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--navy)}
+.legend span.o::before{background:var(--lime)}
+</style>
+<section class="band" id="years"><div class="wrap">
+<h2>Projects by year</h2>
+<p class="lead">2025 was my busiest year, with six projects from the Cirata Reservoir to a wind farm site off Ujung Kulon.</p>
+<div class="yrs" id="yrs"></div>
+<div class="legend"><span>Survey and geophysics</span><span class="o">Ocean modelling and environment</span></div>
+</div></section>
+
+<style>
+.tools{background:var(--soft)}
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px}
+.tg h3{font-size:18px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row b{font-size:14px}
+.row div{display:flex;flex-wrap:wrap;gap:6px}
+.row .tag{background:var(--bg)}
+@media(max-width:860px){.tg{grid-template-columns:1fr}}
+@media(max-width:480px){.row{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="band tools" id="tools"><div class="wrap">
+<h2>Equipment and software</h2>
+<p class="lead">Systems I have operated in the field and in the office.</p>
+<div class="tg" id="tg"></div>
+</div></section>
+
+<style>
+.cert{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.cert div{border:1px solid var(--line);border-radius:14px;padding:18px}
+.cert b{display:block;font-family:Montserrat,sans-serif;color:var(--head);font-size:16px;line-height:1.3}
+.cert span{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;background:var(--lime);color:var(--navy);padding:3px 10px;border-radius:999px}
+@media(max-width:900px){.cert{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cert{grid-template-columns:1fr}}
+</style>
+<section class="band" id="certs"><div class="wrap">
+<h2>Certification</h2>
+<div class="cert">
+<div><b>Basic Offshore Safety Induction and Emergency Training</b><span>Valid until Jan 2027</span></div>
+<div><b>Travel Safely by Boat</b><span>Valid until Jan 2027</span></div>
+<div><b>Chesapeake Technology SonarWiz Training</b><span>Certified</span></div>
+<div><b>TOEFL ITP by ETS</b><span>Score 457</span></div>
+</div></div></section>
+
+<style>
+.contact{background:var(--navy);color:#fff}
+.contact h2{color:#fff}.contact .lead{color:#c9ccf2}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.cg div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:20px}
+.cg small{display:block;color:var(--lime);font-weight:700;font-size:13px}
+.cg strong{display:block;font-size:17px;margin:6px 0 12px;overflow-wrap:anywhere}
+.cg a,.cg button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--lime);color:var(--navy);font-weight:700;text-decoration:none;border:0;margin-right:6px;font-size:14px}
+.cg button{background:transparent;color:var(--lime);border:2px solid var(--lime)}
+@media(max-width:860px){.cg{grid-template-columns:1fr}}
+footer{background:#14165a;color:#aeb2dc;font-size:14px;padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:var(--lime)}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+<h2>Let's work together</h2>
+<p class="lead">Open to hydrographic, marine geophysical and oceanographic projects across Indonesia and offshore.</p>
+<div class="cg">
+<div><small>Email</small><strong>muhramaadyaksa@gmail.com</strong><a href="mailto:muhramaadyaksa@gmail.com">Send email</a><button type="button" data-copy="muhramaadyaksa@gmail.com">Copy</button></div>
+<div><small>Phone and WhatsApp</small><strong>+62 851 7970 3019</strong><a href="https://wa.me/6285179703019">WhatsApp</a><button type="button" data-copy="+6285179703019">Copy</button></div>
+<div><small>LinkedIn</small><strong>linkedin.com/in/muh-rama-adyaksa-310291199</strong><a href="https://www.linkedin.com/in/muh-rama-adyaksa-310291199/">Open profile</a></div>
+</div></div></section>
+<footer><span>© 2026 Muhammad Rama Adyaksa · Bandung, Indonesia</span><a href="#top">Back to top</a></footer>
+
+<style>
+dialog{border:0;border-radius:20px;padding:0;width:min(940px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(15,17,54,.6)}
+.dl{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.dl .tx{padding:26px 28px}
+.dl .side{background:var(--soft);padding:20px}
+.dl h3{font-size:clamp(22px,3vw,28px);margin:8px 0 12px}
+.dl .sc{font-size:17px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0;background:var(--soft);border-radius:12px;padding:14px 16px}
+.kv small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+.kv span{font-weight:600;font-size:15px}
+.dl h4{margin:14px 0 6px;font-size:14px;color:var(--mute)}
+.zm{position:relative;border-radius:12px;overflow:hidden}
+.zm .dot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--navy);border:4px solid var(--lime);box-shadow:0 0 0 6px rgba(37,40,129,.2)}
+.zm .ll{position:absolute;right:8px;bottom:8px;font-size:13px;background:rgba(255,255,255,.9);color:#252881;padding:2px 8px;border-radius:4px}
+.resp{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.resp li{background:var(--bg);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.resp li::before{content:"✓  ";color:var(--navy);font-weight:800}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:22px;z-index:2}
+.dl .side{padding-top:64px}
+.nx{display:flex;gap:8px;margin-top:18px}
+.nx button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+@media(max-width:760px){.dl{grid-template-columns:1fr}}
+</style>
+<style>
+dialog{border:0;border-radius:20px;padding:0;width:min(940px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(15,17,54,.6)}
+.dl{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.dl .tx{padding:26px 28px}
+.dl .side{background:var(--soft);padding:64px 20px 20px}
+.dl h3{font-size:clamp(22px,3vw,28px);margin:8px 0 12px}
+.dl .sc{font-size:17px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0;background:var(--soft);border-radius:12px;padding:14px 16px}
+.kv small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+.kv span{font-weight:600;font-size:15px}
+.dl h4{margin:14px 0 6px;font-size:14px;color:var(--mute)}
+.zm{position:relative;border-radius:12px;overflow:hidden;background:#eef0f8}
+.zm .dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--navy);border:4px solid var(--lime);box-shadow:0 0 0 6px rgba(37,40,129,.2)}
+.zm .ll{position:absolute;right:8px;bottom:8px;font-size:13px;background:rgba(255,255,255,.9);color:#252881;padding:2px 8px;border-radius:4px}
+.resp{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.resp li{background:var(--bg);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.resp li::before{content:"✓  ";color:var(--navy);font-weight:800}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:22px;z-index:2}
+.nx{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.nx button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+@media(max-width:760px){.dl{grid-template-columns:1fr}}
+</style>
+<style>
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px 0 4px;padding-bottom:6px}
+.gal button{flex:0 0 auto;width:150px;height:110px;padding:0;border:0;border-radius:10px;overflow:hidden;scroll-snap-align:start;background:var(--soft);position:relative}
+.gal img,.docs img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .more{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(37,40,129,.65);color:#fff;font-weight:700}
+.docsec{background:var(--bg)}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:26px}
+.docs button{padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--soft);aspect-ratio:4/3;position:relative;text-align:left}
+.docs span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(15,17,54,.85));color:#fff;font-size:13px;font-weight:600;line-height:1.3}
+.docmore{margin-top:18px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--ink);font-weight:700}
+.tag.ph{background:transparent;border:1px solid var(--line);color:var(--mute)}
+#lb{width:min(1100px,calc(100% - 24px));background:#0c0e2e;color:#fff}
+#lb::backdrop{background:rgba(5,6,25,.85)}
+.lbw{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.lbi{display:flex;align-items:center;justify-content:center;min-height:240px;max-height:75vh;background:#000}
+.lbi img{max-width:100%;max-height:75vh;object-fit:contain}
+.lbc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 18px}
+.lbc p{margin:0;flex:1 1 260px;font-size:15px}
+.lbc small{display:block;color:#aeb2dc;font-size:13px}
+.lbc button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:700}
+.lbc button.go{background:var(--lime);border-color:var(--lime);color:var(--navy)}
+</style>
+<dialog id="lb"><button class="x" id="lbx" aria-label="Close photo">×</button><div class="lbw"><div class="lbi"><img id="lbimg" alt=""></div>
+<div class="lbc"><p id="lbcap"></p><button type="button" id="lbprev">‹ Prev</button><button type="button" id="lbnext">Next ›</button><button type="button" class="go" id="lbgo">Open project</button></div></div></dialog>
+<dialog id="dlg"><button class="x" id="x" aria-label="Close">×</button><div id="dc"></div></dialog>
+
+<!-- Project data. The site reads your Google Sheet first (see config.js); projects.js is the backup copy. -->
+<script src="config.js"></script>
+<script src="projects.js"></script>
+<script>
+{
+const SK = [
+ {id:"hydro",col:"Hydrographic & bathymetry",name:"Hydrographic survey and bathymetry mapping",chip:"Hydrographic survey and bathymetry",txt:"Multibeam and singlebeam bathymetry, DGPS and RTK positioning, tide control, processing and charting."},
+ {id:"geo",col:"Marine geophysics",name:"Marine geophysical survey",chip:"Marine geophysical survey",txt:"Sub-bottom profiling, side scan sonar and marine magnetometer surveys, with interpretation of the seabed and shallow layers."},
+ {id:"model",col:"Ocean modelling",name:"Hydrodynamic and ocean modelling",chip:"Hydrodynamic and ocean modelling",txt:"MIKE Zero models for metocean studies at ports and for sediment transport assessment."},
+ {id:"env",col:"Environment monitoring",name:"Marine environment monitoring and sampling",chip:"Marine environment monitoring",txt:"Water quality sampling, CTD and current measurements, water level observation and coastal ecosystem work."}];
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const ZOOM=new Set(window.ZOOM_MAPS||[]);
+const LON0=94.5,LON1=128.5,LAT0=-9.5,LAT1=5.5;
+const X=l=>(l-LON0)/(LON1-LON0)*100, Y=l=>(LAT1-l)/(LAT1-LAT0)*100;
+const inMap=p=>typeof p.lon==="number"&&typeof p.lat==="number"&&p.lon>=LON0&&p.lon<=LON1&&p.lat>=LAT0&&p.lat<=LAT1;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const list=v=>Array.isArray(v)?v.map(String).filter(Boolean):String(v??"").split(",").map(s=>s.trim()).filter(Boolean);
+const num=v=>{const s=String(v??"").trim().replace(",",".");if(!s)return null;const n=Number(s);return Number.isFinite(n)?n:null};
+const monthOf=v=>{const n=Number(v);if(n>=1&&n<=12)return n;const i=MONTHS.findIndex(m=>String(v||"").trim().toLowerCase().startsWith(m.toLowerCase()));return i>=0?i+1:1};
+const norm=(d,i)=>({id:String(d.id||("row"+i)).replace(/[^A-Za-z0-9_-]/g,""),title:String(d.title||"Untitled project"),short:String(d.short||String(d.loc||"").split(",")[0]||""),period:String(d.period||""),year:Number(d.year)||0,month:monthOf(d.month),client:String(d.client||""),loc:String(d.loc||""),lon:num(d.lon),lat:num(d.lat),role:String(d.role||""),types:list(d.types),equip:list(d.equip),soft:list(d.soft),scope:String(d.scope||""),resp:list(d.resp),skills:list(d.skills),photos:photos(d)});
+// Photo links: Google Drive share links, any https image link, or a file name inside assets/photos/
+const imgUrl=u=>{u=String(u||"").trim();if(!u)return "";const m=u.match(/\/d\/([\w-]{20,})/)||u.match(/[?&]id=([\w-]{20,})/);if(m&&/(drive|docs)\.google\.com/.test(u))return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1600`;if(/^https:\/\//i.test(u))return u;if(/^[\w.\- ()]+\.(jpe?g|png|webp|gif)$/i.test(u))return "assets/photos/"+encodeURIComponent(u);return ""};
+function photos(d){if(Array.isArray(d.photos))return d.photos.map(p=>typeof p==="string"?{src:imgUrl(p),cap:""}:{src:imgUrl(p.src),cap:String(p.cap||"")}).filter(p=>p.src);
+ const caps=String(d.caps||"").split("|").map(s=>s.trim());return String(d.photos||"").split(/[\n,]+/).map(s=>s.trim()).filter(Boolean).map((s,i)=>({src:imgUrl(s),cap:caps[i]||""})).filter(p=>p.src)}
+const sortP=a=>a.sort((p,q)=>q.year-p.year||q.month-p.month||p.title.localeCompare(q.title));
+
+// Reads the published Google Sheet (CSV). Header names match the sheet template.
+function parseCsv(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){row.push(f);f=""}else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;row.push(f);rows.push(row);row=[];f=""}else f+=c}if(f!==""||row.length){row.push(f);rows.push(row)}return rows}
+const COLS={"ID":"id","Project title":"title","Short site name":"short","Period shown":"period","Year":"year","Start month":"month","Client":"client","Location":"loc","Latitude":"lat","Longitude":"lon","My role":"role","Survey types":"types","Equipment":"equip","Software":"soft","What I did":"scope","My responsibilities":"resp","Show on website":"show","Photos":"photos","Photo captions":"caps"};
+function fromSheet(text){
+ const rows=parseCsv(text).filter(r=>r.some(c=>c.trim()));if(rows.length<2)return null;
+ const head=rows[0].map(h=>h.trim());
+ return rows.slice(1).map(r=>{const d={skills:[]};head.forEach((h,i)=>{const v=(r[i]||"").trim();if(COLS[h])d[COLS[h]]=v;const s=SK.find(s=>s.col===h);if(s&&v)d.skills.push(s.id)});return d})
+  .filter(d=>d.title&&!/^(no|n|tidak|hide)$/i.test(d.show||""));
+}
+
+let P=[], cur="all", q="", shown=[], openId=null;
+const isOcean=p=>p.skills.includes("model")||(p.skills.includes("env")&&!p.skills.includes("hydro"));
+
+$("bar").insertAdjacentHTML("afterbegin",[{id:"all",chip:"All projects"},...SK].map(s=>`<button type="button" class="chip" data-f="${s.id}" aria-pressed="${s.id==="all"}">${esc(s.chip)}</button>`).join(""));
+
+function overview(){
+ const clients=new Set(P.map(p=>p.client).filter(Boolean)).size;
+ const yrs=P.map(p=>p.year).filter(Boolean);
+ $("stats").innerHTML=[[P.length,`projects since ${yrs.length?Math.min(...yrs):""}`],[P.filter(p=>p.skills.includes("hydro")).length,"bathymetry projects"],[clients,"clients and partners"],["4+","years at Prihaditama"]].map(([a,b])=>`<div><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join("");
+ $("hpins").innerHTML=P.filter(inMap).map(p=>`<button class="hpin ${isOcean(p)?"b":""}" style="left:${X(p.lon)}%;top:${Y(p.lat)}%" data-open="${esc(p.id)}" aria-label="${esc(p.title)}"></button>`).join("");
+ $("sk").innerHTML=SK.map(s=>`<button type="button" data-sk="${s.id}" aria-pressed="${s.id===cur}"><span class="n">${P.filter(p=>p.skills.includes(s.id)).length}</span><h3>${esc(s.name)}</h3><p>${esc(s.txt)}</p><span class="go">See projects</span></button>`).join("");
+ const groups={};P.filter(inMap).forEach(p=>{const k=(p.short||p.loc).split(" (")[0];(groups[k]=groups[k]||[]).push(p)});
+ const SIDE={"Duriangkang":"l","Tanjung Carat":"l","Lais River":"l","Cirata":"u","South Ujung Kulon":"l","Malili":"l","Benoa":"l","Bebatu":"l","Pangandaran":"l"};
+ $("pins").innerHTML=Object.entries(groups).map(([k,ps])=>{const p=ps[0],ids=esc(ps.map(x=>x.id).join(","));return `<button class="pin ${ps.every(isOcean)?"b":""}" data-site="${ids}" data-open="${esc(p.id)}" style="left:${X(p.lon)}%;top:${Y(p.lat)}%" aria-label="${esc(k)}"></button><span class="plab ${SIDE[k]||""}" data-site="${ids}" style="left:${X(p.lon)}%;top:${Y(p.lat)}%">${esc(k)}${ps.length>1?" ×"+ps.length:""}</span>`}).join("");
+ const years=[...new Set(yrs)].sort();const mx=Math.max(1,...years.map(y=>P.filter(p=>p.year===y).length));
+ $("yrs").innerHTML=years.map(y=>{const a=P.filter(p=>p.year===y&&!isOcean(p)).length,o=P.filter(p=>p.year===y&&isOcean(p)).length;return `<div class="yr"><span>${y}</span><span class="t"><i class="a" style="width:${a/mx*100}%"></i><i class="o" style="width:${o/mx*100}%"></i></span><span>${a+o}</span></div>`}).join("");
+}
+function render(){
+ shown=P.filter(p=>(cur==="all"||p.skills.includes(cur))&&(!q||[p.title,p.client,p.loc,p.role,...p.equip,...p.soft,...p.types].join(" ").toLowerCase().includes(q)));
+ $("count").textContent=`${shown.length} of ${P.length} projects`;
+ $("grid").innerHTML=shown.map(p=>`<button class="card" type="button" data-open="${esc(p.id)}"><span class="d"><span>${esc(p.period)}</span><span>${esc(p.short)}</span></span><h3>${esc(p.title)}</h3><span class="c">${esc([p.client,p.role].filter(Boolean).join(" · "))}</span><span class="tags">${p.types.map((t,i)=>`<span class="tag ${i==0?"k":""}">${esc(t)}</span>`).join("")}${p.photos.length?`<span class="tag ph">${p.photos.length} photo${p.photos.length>1?"s":""}</span>`:""}</span></button>`).join("")||`<p>No projects match that search.</p>`;
+ document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===cur));
+ document.querySelectorAll("[data-sk]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sk===cur));
+ const ids=new Set(shown.map(p=>p.id));
+ document.querySelectorAll("#pins [data-site]").forEach(el=>el.classList.toggle("off",!el.dataset.site.split(",").some(i=>ids.has(i))));
+}
+let docsAll=false;
+function docs(){
+ const items=P.flatMap(p=>p.photos.map((ph,k)=>({p,ph,k})));
+ $("docsec").hidden=!items.length;document.querySelector('nav a[href="#docsec"]').hidden=!items.length;
+ const vis=docsAll?items:items.slice(0,8);
+ $("docs").innerHTML=vis.map(({p,ph,k})=>`<button type="button" data-ph="${esc(p.id)}:${k}"><img src="${esc(ph.src)}" alt="${esc(ph.cap||p.title)}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(ph.cap||p.title)}<br>${esc(p.short)} · ${esc(p.period)}</span></button>`).join("");
+ $("docmore").hidden=items.length<=8;$("docmore").textContent=docsAll?"Show fewer photos":`Show all ${items.length} photos`;
+}
+function all(){overview();render();docs()}
+let lbList=[],lbI=0;
+function lbShow(){const {p,ph}=lbList[lbI];$("lbimg").src=ph.src;$("lbimg").alt=ph.cap||p.title;$("lbcap").innerHTML=`${esc(ph.cap||p.title)}<small>${esc(p.title)} · ${esc(p.period)} · ${lbI+1} of ${lbList.length}</small>`;$("lbprev").disabled=lbI<=0;$("lbnext").disabled=lbI>=lbList.length-1}
+function lbOpen(key,fromProject){const [id,k]=key.split(":");const p=P.find(x=>x.id===id);if(!p)return;
+ lbList=fromProject?p.photos.map((ph,i)=>({p,ph,k:i})):P.flatMap(q=>q.photos.map((ph,i)=>({p:q,ph,k:i})));lbI=Math.max(0,lbList.findIndex(x=>x.p.id===id&&x.k===Number(k)));lbShow();if(!$("lb").open)$("lb").showModal()}
+
+const TOOLS=window.TOOLS||[];
+$("tg").innerHTML=TOOLS.map(([h,rows])=>`<div><h3>${esc(h)}</h3>${rows.map(([k,v])=>`<div class="row"><b>${esc(k)}</b><div>${v.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>`).join("")}</div>`).join("");
+
+function open(id){
+ const p=P.find(x=>x.id===id);if(!p)return;openId=id;
+ const l=shown.some(x=>x.id===id)?shown:P;const i=l.findIndex(x=>x.id===id);
+ let mapx;
+ if(inMap(p)){const ns=p.lat<0?"S":"N";const ll=`approx. ${Math.abs(p.lat).toFixed(1)}° ${ns}, ${p.lon.toFixed(1)}° E`;
+  mapx=ZOOM.has(p.id)?`<div class="zm"><img src="assets/zoom_${esc(p.id)}.png" alt="Location map of ${esc(p.short)}"><span class="dot" style="left:50%;top:50%"></span><span class="ll">${ll}</span></div>`
+  :`<div class="zm"><img src="assets/map_light.png" alt="Map of Indonesia"><span class="dot" style="left:${X(p.lon)}%;top:${Y(p.lat)}%"></span><span class="ll">${ll}</span></div>`;}
+ else mapx=`<div class="zm"><img src="assets/map_light.png" alt="Map of Indonesia" style="opacity:.5"><span class="ll">${p.lon==null?"Remote desk study":"Outside the map area"}</span></div>`;
+ $("dc").innerHTML=`<div class="dl"><div class="tx"><div class="tags">${p.types.map((t,i)=>`<span class="tag ${i==0?"k":""}">${esc(t)}</span>`).join("")}</div><h3>${esc(p.title)}</h3><p class="sc">${esc(p.scope)}</p>${p.photos.length?`<div class="gal">${p.photos.map((ph,k)=>`<button type="button" data-ph="${esc(p.id)}:${k}" aria-label="Open photo ${k+1}"><img src="${esc(ph.src)}" alt="${esc(ph.cap||p.title)}" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>`:""}
+ <div class="kv"><div><small>Client</small><span>${esc(p.client||"–")}</span></div><div><small>Period</small><span>${esc(p.period||p.year)}</span></div><div><small>Location</small><span>${esc(p.loc||"–")}</span></div><div><small>My role</small><span>${esc(p.role||"–")}</span></div></div>
+ ${p.equip.length?`<h4>Equipment</h4><div class="tags">${p.equip.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
+ ${p.soft.length?`<h4>Software</h4><div class="tags">${p.soft.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
+ <div class="nx"><button type="button" data-step="-1" ${i<=0?"disabled":""}>‹ Previous</button><button type="button" data-step="1" ${i>=l.length-1?"disabled":""}>Next ›</button></div></div>
+ <div class="side">${mapx}${p.resp.length?`<h4>My responsibilities</h4><ul class="resp">${p.resp.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}</div></div>`;
+ if(!$("dlg").open)$("dlg").showModal();
+}
+
+document.addEventListener("click",async e=>{
+ const ph=e.target.closest("[data-ph]");if(ph){lbOpen(ph.dataset.ph,!!ph.closest("#dlg"));return}
+ const o=e.target.closest("[data-open]");if(o){open(o.dataset.open);return}
+ const f=e.target.closest("[data-f]");if(f){cur=f.dataset.f;all();return}
+ const s=e.target.closest("[data-sk]");if(s){cur=s.dataset.sk;all();$("projects").scrollIntoView();return}
+ const st=e.target.closest("[data-step]");if(st){const l=shown.some(x=>x.id===openId)?shown:P;const i=l.findIndex(x=>x.id===openId)+Number(st.dataset.step);if(l[i])open(l[i].id);return}
+ const c=e.target.closest("[data-copy]");if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent="Copied"}catch{c.textContent="Select and copy"}return}
+});
+$("x").addEventListener("click",()=>$("dlg").close());
+$("lbx").addEventListener("click",()=>$("lb").close());
+$("lb").addEventListener("click",e=>{if(e.target===$("lb"))$("lb").close()});
+$("lbprev").addEventListener("click",()=>{if(lbI>0){lbI--;lbShow()}});
+$("lbnext").addEventListener("click",()=>{if(lbI<lbList.length-1){lbI++;lbShow()}});
+$("lbgo").addEventListener("click",()=>{const id=lbList[lbI].p.id;$("lb").close();open(id)});
+
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+document.addEventListener("keydown",e=>{if($("lb").open){if(e.key==="ArrowRight")$("lbnext").click();if(e.key==="ArrowLeft")$("lbprev").click();return}if(!$("dlg").open)return;if(e.key==="ArrowRight")document.querySelector('[data-step="1"]')?.click();if(e.key==="ArrowLeft")document.querySelector('[data-step="-1"]')?.click()});
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+
+$("projects").insertAdjacentHTML("afterend",`<section class="band docsec" id="docsec" hidden><div class="wrap"><h2>In the field</h2><p class="lead">Photos from my surveys and fieldwork. Click a photo to enlarge it and open its project.</p><div class="docs" id="docs"></div><button type="button" class="docmore" id="docmore" hidden></button></div></section>`);
+document.querySelector('nav a[href="#map"]').insertAdjacentHTML("beforebegin",'<a href="#docsec" hidden>Field photos</a>');
+$("docmore").addEventListener("click",()=>{docsAll=!docsAll;docs()});
+P=sortP((window.PROJECTS||[]).map(norm));all();
+const url=(window.SHEET_CSV_URL||"").trim();
+if(url){$("count").textContent="Loading the latest projects…";
+ fetch(url,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const rows=fromSheet(t);if(rows&&rows.length){P=sortP(rows.map(norm));all()}else render()}).catch(()=>render());}
+}
+</script>
+</body>
+</html>
