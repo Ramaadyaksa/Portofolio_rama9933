@@ -161,7 +161,7 @@ nav .links a.cta{background:var(--lime);color:var(--navy)}
 </style>
 <section class="band mapsec" id="map"><div class="wrap">
 <h2>Where I have worked</h2>
-<p class="lead">Project sites from Riau to the Savu Sea. The map follows the skill filter above. Click a pin for its projects.</p>
+<p class="lead">Project sites across Indonesia. The map follows the skill filter above. Click a pin for its projects.</p>
 <div class="lmap"><div class="m"><img src="assets/map_light.png" alt="Map of Indonesia"><div id="pins"></div></div></div>
 <div class="mapnote">Positions are approximate. Remote desk studies are not pinned.</div>
 </div></section>
@@ -327,13 +327,16 @@ const SK = [
  {id:"env",col:"Environment monitoring",name:"Marine environment monitoring and sampling",chip:"Marine environment monitoring",txt:"Water quality sampling, CTD and current measurements, water level observation and coastal ecosystem work."}];
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const ZOOM=new Set(window.ZOOM_MAPS||[]);
-const LON0=94.5,LON1=128.5,LAT0=-9.5,LAT1=5.5;
+// A ready-made zoom map is only used while the project still sits where that map was drawn.
+const ZPOS=Object.fromEntries((window.PROJECTS||[]).filter(p=>ZOOM.has(p.id)).map(p=>[p.id,[Number(p.lat),Number(p.lon)]]));
+const zoomOk=p=>{const z=ZPOS[p.id];return !!z&&Math.abs(z[0]-p.lat)<0.02&&Math.abs(z[1]-p.lon)<0.02};
+const LON0=94.0,LON1=141.5,LAT0=-11.5,LAT1=6.5;
 const X=l=>(l-LON0)/(LON1-LON0)*100, Y=l=>(LAT1-l)/(LAT1-LAT0)*100;
 const inMap=p=>typeof p.lon==="number"&&typeof p.lat==="number"&&p.lon>=LON0&&p.lon<=LON1&&p.lat>=LAT0&&p.lat<=LAT1;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const list=v=>Array.isArray(v)?v.map(String).filter(Boolean):String(v??"").split(",").map(s=>s.trim()).filter(Boolean);
-const num=v=>{const s=String(v??"").trim().replace(",",".");if(!s)return null;const n=Number(s);return Number.isFinite(n)?n:null};
+const num=v=>{let s=String(v??"").trim().replace(/\s/g,"");if(!s)return null;if(s.includes(",")&&!s.includes("."))s=s.replace(",",".");const n=Number(s);return Number.isFinite(n)?n:null};
 const monthOf=v=>{const n=Number(v);if(n>=1&&n<=12)return n;const i=MONTHS.findIndex(m=>String(v||"").trim().toLowerCase().startsWith(m.toLowerCase()));return i>=0?i+1:1};
 const norm=(d,i)=>({id:String(d.id||("row"+i)).replace(/[^A-Za-z0-9_-]/g,""),title:String(d.title||"Untitled project"),short:String(d.short||String(d.loc||"").split(",")[0]||""),period:String(d.period||""),year:Number(d.year)||0,month:monthOf(d.month),client:String(d.client||""),loc:String(d.loc||""),lon:num(d.lon),lat:num(d.lat),role:String(d.role||""),types:list(d.types),equip:list(d.equip),soft:list(d.soft),scope:String(d.scope||""),resp:list(d.resp),skills:list(d.skills),photos:photos(d)});
 // Photo links: Google Drive share links, any https image link, or a file name inside assets/photos/
@@ -400,7 +403,7 @@ function open(id){
  const l=shown.some(x=>x.id===id)?shown:P;const i=l.findIndex(x=>x.id===id);
  let mapx;
  if(inMap(p)){const ns=p.lat<0?"S":"N";const ll=`approx. ${Math.abs(p.lat).toFixed(1)}° ${ns}, ${p.lon.toFixed(1)}° E`;
-  mapx=ZOOM.has(p.id)?`<div class="zm"><img src="assets/zoom_${esc(p.id)}.png" alt="Location map of ${esc(p.short)}"><span class="dot" style="left:50%;top:50%"></span><span class="ll">${ll}</span></div>`
+  mapx=zoomOk(p)?`<div class="zm"><img src="assets/zoom_${esc(p.id)}.png" alt="Location map of ${esc(p.short)}"><span class="dot" style="left:50%;top:50%"></span><span class="ll">${ll}</span></div>`
   :`<div class="zm"><img src="assets/map_light.png" alt="Map of Indonesia"><span class="dot" style="left:${X(p.lon)}%;top:${Y(p.lat)}%"></span><span class="ll">${ll}</span></div>`;}
  else mapx=`<div class="zm"><img src="assets/map_light.png" alt="Map of Indonesia" style="opacity:.5"><span class="ll">${p.lon==null?"Remote desk study":"Outside the map area"}</span></div>`;
  $("dc").innerHTML=`<div class="dl"><div class="tx"><div class="tags">${p.types.map((t,i)=>`<span class="tag ${i==0?"k":""}">${esc(t)}</span>`).join("")}</div><h3>${esc(p.title)}</h3><p class="sc">${esc(p.scope)}</p>${p.photos.length?`<div class="gal">${p.photos.map((ph,k)=>`<button type="button" data-ph="${esc(p.id)}:${k}" aria-label="Open photo ${k+1}"><img src="${esc(ph.src)}" alt="${esc(ph.cap||p.title)}" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>`:""}
